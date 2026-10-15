@@ -32,16 +32,16 @@ Implements two benchmark tracks up to **20.0 MWd/kgHM** using the second-order *
 
 ### Phase 1: Solid $\text{ThO}_2\text{–UO}_2$ vs. Standard $\text{UO}_2$ PWR Pin
 
-![Phase 1 Reactivity Comparison](outputs/20261231_191000/figures/kinf_vs_burnup_phase1_solid.png)
+![Phase 1 Reactivity Comparison](docs/figures/kinf_vs_burnup_phase1_solid.png)
 
 ### Phase 2: MSR Online Xe/Kr Sparging Ablation
 
-![Phase 2 MSR Reactivity Comparison](outputs/20261231_191000/figures/kinf_vs_burnup_phase2_msr.png)
-![Phase 2 Xe-135 Sparging Proof](outputs/20261231_191000/figures/xe135_comparison_phase2_msr.png)
+![Phase 2 MSR Reactivity Comparison](docs/figures/kinf_vs_burnup_phase2_msr.png)
+![Phase 2 Xe-135 Sparging Proof](docs/figures/xe135_comparison_phase2_msr.png)
 
 ### Thorium Breeding Kinetics ($^{232}\text{Th} \to {}^{233}\text{Pa} \to {}^{233}\text{U}$)
 
-![MSR Breeding Kinetics](outputs/20261231_191000/figures/breeding_kinetics_msr_thorium_sparged.png)
+![MSR Breeding Kinetics](docs/figures/breeding_kinetics_msr_thorium_sparged.png)
 
 ---
 
@@ -62,7 +62,9 @@ ThoriumSim/
 │   └── postprocess.py             # Number-density reporting (CSV + Markdown) & comparison plotting
 ├── tests/
 │   └── test_thoriumsim.py         # Lightweight unit tests (configs, session resolution, reports, plots)
-├── outputs/
+├── docs/
+│   └── figures/                   # Git-tracked figures embedded in README.md
+├── outputs/                       # Gitignored local simulation outputs
 │   └── <YYYYMMDD_HHMMSS>/         # Unified timestamped session folder (never overwrites prior runs)
 │       ├── run_all.log            # Full execution log (when invoked via ./run_all.sh)
 │       ├── runs/<case>/           # Isolated HDF5 statepoints, depletion_results.h5, run_metadata.json

@@ -1,9 +1,10 @@
 name: openmc-env
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
-  - python>=3.11
-  - openmc
+  - python>=3.11,<3.14
+  - openmc>=0.16
   - numpy
   - matplotlib
   - pyyaml

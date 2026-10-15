@@ -33,6 +33,7 @@ def _write_metadata(cfg: SimulationConfig, fuel_volume_cm3: float, integrator_na
     """Persists run configuration & geometry metadata alongside HDF5 outputs."""
     meta = {
         "name": cfg.name,
+        "timestamp": cfg.timestamp,
         "fuel_type": cfg.fuel_type,
         "mode": cfg.mode,
         "particles": cfg.particles,

@@ -3,9 +3,13 @@ ThoriumSim - Configuration Loader & Validator
 """
 
 import os
+import re
+from datetime import datetime
 from pathlib import Path
 import yaml
 from dataclasses import dataclass
+
+_TIMESTAMP_RE = re.compile(r"^\d{8}_\d{6}$")
 
 
 @dataclass
@@ -20,10 +24,18 @@ class SimulationConfig:
     geometry: dict
     materials: dict
     depletion: dict
+    session_dir: Path
     run_dir: Path
+    timestamp: str
 
     @classmethod
-    def from_yaml(cls, yaml_path: str | Path, base_output_dir: str | Path = "outputs/runs"):
+    def from_yaml(
+        cls,
+        yaml_path: str | Path,
+        session_dir: str | Path | None = None,
+        base_output_dir: str | Path = "outputs",
+        timestamp: str | None = None,
+    ):
         path = Path(yaml_path)
         if not path.exists():
             raise FileNotFoundError(f"Configuration file not found: {path}")
@@ -32,7 +44,19 @@ class SimulationConfig:
             data = yaml.safe_load(f)
 
         name = data.get("name", path.stem)
-        run_dir = Path(base_output_dir) / name
+
+        if session_dir is not None:
+            session_path = Path(session_dir)
+            ts = timestamp or (
+                session_path.name
+                if _TIMESTAMP_RE.match(session_path.name)
+                else datetime.now().strftime("%Y%m%d_%H%M%S")
+            )
+        else:
+            ts = timestamp or datetime.now().strftime("%Y%m%d_%H%M%S")
+            session_path = Path(base_output_dir) / ts
+
+        run_dir = session_path / "runs" / name
 
         sim = data.get("simulation", {})
         return cls(
@@ -46,7 +70,9 @@ class SimulationConfig:
             geometry=data.get("geometry", {}),
             materials=data.get("materials", {}),
             depletion=data.get("depletion", {}),
+            session_dir=session_path,
             run_dir=run_dir,
+            timestamp=ts,
         )
 
 

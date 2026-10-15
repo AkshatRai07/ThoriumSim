@@ -1,0 +1,33 @@
+# ThoriumSim - Standard Commercial PWR UO2 Baseline
+name: "uo2_baseline"
+fuel_type: "uo2"
+
+geometry:
+  pellet_radius: 0.4096   # cm
+  gap_radius: 0.4178      # cm
+  clad_radius: 0.4750     # cm
+  pitch: 1.2600           # cm
+
+materials:
+  fuel:
+    density: 10.40        # g/cm3
+    u235_enrichment: 0.045 # 4.5% standard PWR enrichment
+  gap:
+    density: 0.001598     # g/cm3 (Helium)
+  clad:
+    density: 6.56         # g/cm3 (Zircaloy-4)
+  moderator:
+    density: 0.712        # g/cm3
+    boron_ppm: 600.0
+
+simulation:
+  mode: "deplete"
+  particles: 10000
+  batches: 60
+  inactive: 20
+
+depletion:
+  integrator: "cecm"
+  power_density: 38.5     # W/gHM
+  target_burnup: 20.0     # Target cumulative burnup in MWd/kgHM
+  burnup_milestones: [0.1, 0.5, 1.0, 2.5, 5.0, 10.0, 15.0, 20.0]

@@ -1,0 +1,33 @@
+# ThoriumSim - Molten Salt Reactor (MSR) WITHOUT Online Reprocessing
+# Liquid FLiBe-ThF4-UF4 fuel salt where Xe/Kr poisons remain trapped in the salt
+name: "msr_thorium_static"
+fuel_type: "msr_thorium"
+
+geometry:
+  channel_radius: 1.0     # cm
+  pitch: 5.0              # cm
+
+materials:
+  fuel:
+    density: 3.35         # g/cm3
+    lif_mol_fraction: 0.717
+    bef2_mol_fraction: 0.160
+    thf4_mol_fraction: 0.105
+    uf4_mol_fraction: 0.018
+    u235_enrichment: 0.1975
+  moderator:
+    density: 1.84         # g/cm3 (Nuclear grade graphite)
+
+simulation:
+  mode: "deplete"
+  particles: 10000
+  batches: 60
+  inactive: 20
+
+depletion:
+  integrator: "cecm"
+  power_density: 38.5     # W/gHM
+  target_burnup: 20.0     # MWd/kgHM
+  burnup_milestones: [0.1, 0.5, 1.0, 2.5, 5.0, 10.0, 15.0, 20.0]
+  reprocessing:
+    enabled: false        # Poisons stay trapped

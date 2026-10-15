@@ -1,0 +1,35 @@
+# ThoriumSim - Weaver et al. (PHYSOR 2000) Benchmark Specification
+name: "thorium_pin"
+fuel_type: "thorium"
+
+geometry:
+  pellet_radius: 0.4096   # cm
+  gap_radius: 0.4178      # cm
+  clad_radius: 0.4750     # cm
+  pitch: 1.2600           # cm (Square lattice pitch)
+
+materials:
+  fuel:
+    density: 9.50         # g/cm3
+    tho2_wt_fraction: 0.75
+    uo2_wt_fraction: 0.25
+    u235_enrichment: 0.195 # 19.5% U-235 in Uranium
+  gap:
+    density: 0.001598     # g/cm3 (Helium)
+  clad:
+    density: 6.56         # g/cm3 (Zircaloy-4)
+  moderator:
+    density: 0.712        # g/cm3 (Hot PWR light water)
+    boron_ppm: 600.0      # Soluble Boron concentration
+
+simulation:
+  mode: "deplete"         # "eigen" (single critical run) or "deplete" (burnup)
+  particles: 10000
+  batches: 60
+  inactive: 20
+
+depletion:
+  integrator: "cecm"
+  power_density: 38.5     # W/gHM
+  target_burnup: 20.0     # Target cumulative burnup in MWd/kgHM
+  burnup_milestones: [0.1, 0.5, 1.0, 2.5, 5.0, 10.0, 15.0, 20.0]
